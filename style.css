@@ -1,0 +1,155 @@
+:root {
+  color-scheme: light dark;
+  --fg: #1a1a1a;
+  --bg: #ffffff;
+  --muted: #666;
+  --border: #ddd;
+  --accent: #ff6633;
+  --tile-bg: #f7f7f7;
+  --tile-bg-hover: #efefef;
+  --tile-bg-active: #fff1eb;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fg: #eaeaea;
+    --bg: #14141a;
+    --muted: #9a9a9a;
+    --border: #33333a;
+    --tile-bg: #1e1e26;
+    --tile-bg-hover: #26262f;
+    --tile-bg-active: #2a1f1a;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: var(--fg);
+  background: var(--bg);
+}
+
+header, footer {
+  padding: 1.25rem 1.5rem;
+}
+
+header h1 { margin: 0 0 0.25rem; }
+.subtitle { color: var(--muted); font-size: 0.9rem; max-width: 60em; }
+.subtitle a { color: var(--accent); }
+
+footer {
+  color: var(--muted);
+  font-size: 0.85rem;
+  border-top: 1px solid var(--border);
+}
+footer a { color: inherit; }
+
+main { padding: 0 1.5rem 1.5rem; }
+
+.controls {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.controls input, .controls select {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--fg);
+  font-size: 0.95rem;
+}
+
+#search { flex: 1 1 20em; }
+.count { color: var(--muted); font-size: 0.85rem; margin-left: auto; }
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(220px, 320px) 1fr;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+@media (max-width: 700px) {
+  .layout { grid-template-columns: 1fr; }
+}
+
+.patch-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 75vh;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.patch-list li {
+  padding: 0.6rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  background: var(--tile-bg);
+}
+.patch-list li:last-child { border-bottom: none; }
+.patch-list li:hover { background: var(--tile-bg-hover); }
+.patch-list li.active { background: var(--tile-bg-active); }
+
+.patch-list .title { font-weight: 600; }
+.patch-list .author { float: right; color: var(--muted); font-size: 0.85rem; }
+.patch-list .tags { margin-top: 0.25rem; }
+
+.tag {
+  display: inline-block;
+  font-size: 0.7rem;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.05rem 0.5rem;
+  margin: 0.15rem 0.25rem 0 0;
+}
+
+.patch-detail {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.25rem;
+  min-height: 20em;
+}
+
+.empty-state { color: var(--muted); }
+
+.patch-detail h2 { margin-top: 0; }
+.patch-detail .by { color: var(--muted); font-weight: normal; }
+
+.patch-detail .notes { white-space: pre-wrap; }
+
+.patch-detail audio { width: 100%; margin: 0.5rem 0; }
+
+.patch-detail canvas.front-panel {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 900px;
+  margin: 0.5rem 0 1rem;
+  border-radius: 6px;
+  background: #1a1a1a;
+}
+
+.patch-detail details { margin-top: 1rem; }
+.patch-detail pre {
+  background: var(--tile-bg);
+  padding: 0.75rem;
+  border-radius: 6px;
+  overflow-x: auto;
+  font-size: 0.8rem;
+}
+
+.patch-detail .source-link {
+  display: inline-block;
+  margin-top: 1rem;
+  color: var(--accent);
+}
